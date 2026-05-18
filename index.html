@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Aplicado a la Gestión Hotelera</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --verde-oscuro: #064e3b;
+      --verde: #0f9f6e;
+      --verde-claro: #d1fae5;
+      --verde-suave: #ecfdf5;
+      --gris: #5f6f6a;
+      --texto: #10231d;
+      --blanco: #ffffff;
+      --sombra: 0 20px 45px rgba(6, 78, 59, 0.14);
+      --radio: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--texto);
+      background: linear-gradient(180deg, #f6fff9 0%, #ffffff 45%, #f2fbf6 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 159, 110, 0.12);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+      box-shadow: 0 12px 28px rgba(15, 159, 110, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      color: var(--gris);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+      box-shadow: 0 18px 36px rgba(15, 159, 110, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 44px rgba(15, 159, 110, 0.36);
+    }
+
+    .btn-secondary {
+      color: var(--verde-oscuro);
+      background: var(--verde-claro);
+    }
+
+    .hero {
+      padding: 86px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      color: var(--verde-oscuro);
+      background: var(--verde-claro);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2.55rem, 5vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+      color: var(--verde-oscuro);
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--gris);
+      font-size: 1.12rem;
+      max-width: 640px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid rgba(15, 159, 110, 0.12);
+      box-shadow: 0 12px 24px rgba(6, 78, 59, 0.06);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--verde-oscuro);
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      color: var(--gris);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 32px;
+      background: radial-gradient(circle at top right, #bbf7d0, transparent 34%), white;
+      box-shadow: var(--sombra);
+      border: 1px solid rgba(15, 159, 110, 0.14);
+    }
+
+    .dashboard-mock {
+      background: var(--verde-oscuro);
+      border-radius: 26px;
+      padding: 22px;
+      color: white;
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .mock-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6ee7b7;
+    }
+
+    .mock-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mock-kpi,
+    .mock-chart,
+    .mock-list {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .mock-kpi i {
+      color: #a7f3d0;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .mock-kpi strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .bars {
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      height: 120px;
+      margin-top: 18px;
+    }
+
+    .bars span {
+      flex: 1;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(180deg, #6ee7b7, #10b981);
+      min-height: 28px;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--verde-oscuro);
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--gris);
+      font-size: 1.05rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: var(--radio);
+      padding: 26px;
+      border: 1px solid rgba(15, 159, 110, 0.12);
+      box-shadow: 0 16px 34px rgba(6, 78, 59, 0.07);
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: var(--verde-oscuro);
+      background: var(--verde-claro);
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3,
+    .class-card h3 {
+      color: var(--verde-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p,
+    .class-card p {
+      color: var(--gris);
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .class-card {
+      background: white;
+      border-radius: 30px;
+      padding: 30px;
+      border: 1px solid rgba(15, 159, 110, 0.14);
+      box-shadow: var(--sombra);
+    }
+
+    .class-badge {
+      display: inline-flex;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+
+    .class-card h3 {
+      font-size: 1.55rem;
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .block-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .block {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      background: var(--verde-suave);
+      border: 1px solid rgba(15, 159, 110, 0.12);
+    }
+
+    .block-number {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      background: var(--verde);
+      font-weight: 800;
+    }
+
+    .block h4 {
+      color: var(--verde-oscuro);
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .block p {
+      color: var(--gris);
+      font-size: 0.92rem;
+    }
+
+    .methodology {
+      background: linear-gradient(135deg, var(--verde-oscuro), #047857);
+      color: white;
+      border-radius: 36px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--sombra);
+    }
+
+    .methodology h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.055em;
+      margin-bottom: 14px;
+    }
+
+    .methodology p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.03rem;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .method-item {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .method-item i {
+      color: #a7f3d0;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .method-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .method-item span {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.9rem;
+    }
+
+    .slides-section {
+      padding-top: 90px;
+    }
+
+    .deck-shell {
+      background: radial-gradient(circle at top right, #bbf7d0, transparent 30%), white;
+      border: 1px solid rgba(15, 159, 110, 0.14);
+      box-shadow: var(--sombra);
+      border-radius: 36px;
+      padding: 26px;
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .deck-label {
+      display: inline-flex;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--verde-oscuro);
+      background: var(--verde-claro);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .deck-header h3 {
+      color: var(--verde-oscuro);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .deck-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      background: var(--verde-claro);
+    }
+
+    .tab.active {
+      color: white;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+      box-shadow: 0 14px 28px rgba(15, 159, 110, 0.25);
+    }
+
+    .deck-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+    }
+
+    .thumbs {
+      display: grid;
+      gap: 10px;
+      max-height: 620px;
+      overflow: auto;
+      padding-right: 6px;
+    }
+
+    .thumb {
+      border: 1px solid rgba(15, 159, 110, 0.16);
+      background: #fcfffd;
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .thumb strong {
+      display: block;
+      color: var(--verde-oscuro);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .thumb span {
+      color: var(--gris);
+      font-size: 0.78rem;
+    }
+
+    .thumb.active {
+      background: var(--verde-oscuro);
+      border-color: var(--verde-oscuro);
+    }
+
+    .thumb.active strong,
+    .thumb.active span {
+      color: white;
+    }
+
+    .presentation {
+      background: linear-gradient(135deg, #052e25, #047857);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+
+    .slide-progress {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .slide-progress span {
+      display: block;
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, #a7f3d0, #ffffff);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .slide-card {
+      min-height: 540px;
+      border-radius: 26px;
+      background: radial-gradient(circle at top right, #d1fae5, transparent 34%), #ffffff;
+      box-shadow: 0 22px 50px rgba(0,0,0,.22);
+      padding: 46px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      font-weight: 800;
+      font-size: .82rem;
+      margin-bottom: 18px;
+    }
+
+    .slide-card h4 {
+      color: var(--verde-oscuro);
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.02;
+      letter-spacing: -0.06em;
+      margin-bottom: 16px;
+    }
+
+    .slide-subtitle {
+      color: #244139;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .slide-card p {
+      color: var(--gris);
+      font-size: 1.03rem;
+      margin-bottom: 18px;
+    }
+
+    .slide-card ul {
+      display: grid;
+      gap: 11px;
+      color: #244139;
+      padding-left: 20px;
+      font-size: .98rem;
+    }
+
+    .slide-visual {
+      min-height: 350px;
+      border-radius: 28px;
+      padding: 26px;
+      color: white;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 40px rgba(6, 78, 59, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-visual::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -80px;
+      bottom: -80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .slide-visual i {
+      font-size: 3.4rem;
+      color: #a7f3d0;
+      z-index: 1;
+    }
+
+    .slide-visual strong {
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      z-index: 1;
+    }
+
+    .visual-list {
+      display: grid;
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .visual-list span {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.15);
+      font-size: 0.92rem;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      color: white;
+      flex-wrap: wrap;
+    }
+
+    .deck-controls button {
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: var(--verde-oscuro);
+      background: #d1fae5;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
+    #slideCounter {
+      font-weight: 800;
+      color: #d1fae5;
+    }
+
+    .cta {
+      padding: 48px;
+      border-radius: 36px;
+      background: white;
+      border: 1px solid rgba(15, 159, 110, 0.14);
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: var(--verde-oscuro);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: var(--gris);
+      max-width: 720px;
+      margin: 0 auto 26px;
+      font-size: 1.06rem;
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--gris);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .timeline,
+      .methodology,
+      .deck-layout,
+      .slide-card {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .thumbs {
+        grid-template-columns: repeat(2, 1fr);
+        max-height: none;
+      }
+
+      .deck-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .stats,
+      .features,
+      .mock-kpis,
+      .method-grid,
+      .thumbs {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .methodology,
+      .cta,
+      .class-card,
+      .deck-shell {
+        padding: 24px;
+        border-radius: 26px;
+      }
+
+      .slide-card {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-icon"><i class="fa-solid fa-hotel"></i></span>
+        <span>Excel Hotelero</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#programa">Programa</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#presentaciones">Presentaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <i class="fa-solid fa-chart-line"></i>
+            Capacitación intensiva para hotelería
+          </span>
+
+          <h1>Excel aplicado a la gestión hotelera</h1>
+
+          <p>
+            Un curso práctico para aprender a organizar datos, controlar reservas,
+            analizar satisfacción del huésped y crear tableros profesionales para
+            tomar mejores decisiones.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#presentaciones">
+              <i class="fa-solid fa-display"></i>
+              Ver presentaciones
+            </a>
+
+            <a class="btn btn-secondary" href="#programa">
+              <i class="fa-solid fa-book-open"></i>
+              Ver contenidos
+            </a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>8 h</strong>
+              <span>Carga horaria total</span>
+            </div>
+
+            <div class="stat">
+              <strong>2</strong>
+              <span>Jornadas intensivas</span>
+            </div>
+
+            <div class="stat">
+              <strong>40</strong>
+              <span>Diapositivas completas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="dashboard-mock">
+            <div class="mock-top">
+              <strong>Dashboard Hotelero</strong>
+              <div class="mock-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="mock-kpis">
+              <div class="mock-kpi">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <strong>$2.4M</strong>
+                <span>Ingresos</span>
+              </div>
+
+              <div class="mock-kpi">
+                <i class="fa-solid fa-bed"></i>
+                <strong>82%</strong>
+                <span>Ocupación</span>
+              </div>
+            </div>
+
+            <div class="mock-chart">
+              <strong>Facturación mensual</strong>
+              <div class="bars">
+                <span style="height: 42%"></span>
+                <span style="height: 62%"></span>
+                <span style="height: 38%"></span>
+                <span style="height: 76%"></span>
+                <span style="height: 90%"></span>
+                <span style="height: 66%"></span>
+              </div>
+            </div>
+
+            <div class="mock-list" style="margin-top: 16px;">
+              <strong><i class="fa-solid fa-star"></i> Score de calidad: 4.6 / 5</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Una capacitación orientada a problemas reales del hotel</h2>
+          <p>
+            El recorrido está pensado para trabajar con escenarios operativos y estratégicos:
+            caja diaria, turnos del personal, reservas, encuestas, tablas dinámicas y dashboard final.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-file-excel"></i></div>
+            <h3>Datos ordenados</h3>
+            <p>Organización de tablas, formatos, tipos de datos y criterios para evitar errores de carga.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-users-gear"></i></div>
+            <h3>Gestión de personal</h3>
+            <p>Automatización de turnos, horas trabajadas, alertas y cálculo de bonos con lógica condicional.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>Reservas y check-ins</h3>
+            <p>Conexión entre bases de clientes y reservas usando funciones de búsqueda y referencia.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-gauge-high"></i></div>
+            <h3>KPIs y tableros</h3>
+            <p>Construcción de indicadores, gráficos dinámicos y segmentadores para analizar resultados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="programa">
+      <div class="container">
+        <div class="section-title">
+          <h2>Plan de clases</h2>
+          <p>Dos encuentros intensivos de 4 horas cada uno, con actividades guiadas y aplicaciones prácticas.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="class-card">
+            <span class="class-badge">Clase 1 · 4 horas</span>
+            <h3>Datos, personal y control de reservas</h3>
+            <p>Vas a aprender a manejar tus datos de forma simple y a crear herramientas útiles para agilizar el día a día del hotel.</p>
+
+            <div class="block-list">
+              <div class="block"><span class="block-number">1</span><div><h4>Fundamentos de estructura de datos</h4><p>Interfaz, tipos de datos, formatos y tarifario por temporada.</p></div></div>
+              <div class="block"><span class="block-number">2</span><div><h4>Fórmulas base y estadísticas</h4><p>Auditoría de caja diaria con SUMA, PROMEDIO, MAX y MIN.</p></div></div>
+              <div class="block"><span class="block-number">3</span><div><h4>Gestión de turnos</h4><p>Uso de SI, cálculo de horas extras, bonos y formato condicional.</p></div></div>
+              <div class="block"><span class="block-number">4</span><div><h4>Reservas y check-ins</h4><p>Base de clientes, BUSCARV, noches y total de estadía.</p></div></div>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <span class="class-badge">Clase 2 · 4 horas</span>
+            <h3>Calidad, análisis de datos y dashboards</h3>
+            <p>Vas a aprender a transformar la información del hotel en indicadores útiles para decidir mejor.</p>
+
+            <div class="block-list">
+              <div class="block"><span class="block-number">5</span><div><h4>Encuestas de satisfacción</h4><p>Puntajes por sector, promedios, alertas críticas y barras de datos.</p></div></div>
+              <div class="block"><span class="block-number">6</span><div><h4>Tablas dinámicas</h4><p>Análisis de ingresos por tipo de habitación y reservas por mes.</p></div></div>
+              <div class="block"><span class="block-number">7</span><div><h4>Dashboard analítico</h4><p>KPIs, gráficos dinámicos, segmentadores y visualización profesional.</p></div></div>
+              <div class="block"><span class="block-number">8</span><div><h4>Cierre y puesta en común</h4><p>Errores típicos, feedback final y presentación de proyectos.</p></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="container">
+        <div class="methodology">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-lightbulb"></i> Metodología PBL</span>
+            <h2>Aprendizaje basado en problemas</h2>
+            <p>
+              La capacitación se desarrolla a partir de situaciones concretas de hotelería,
+              simulando escenarios operativos y estratégicos para que cada herramienta tenga aplicación inmediata.
+            </p>
+          </div>
+
+          <div class="method-grid">
+            <div class="method-item">
+              <i class="fa-solid fa-person-chalkboard"></i>
+              <strong>Actividades guiadas</strong>
+              <span>Construcción paso a paso de hojas de trabajo.</span>
+            </div>
+
+            <div class="method-item">
+              <i class="fa-solid fa-briefcase"></i>
+              <strong>Casos reales</strong>
+              <span>Caja, turnos, reservas y satisfacción del huésped.</span>
+            </div>
+
+            <div class="method-item">
+              <i class="fa-solid fa-filter"></i>
+              <strong>Análisis visual</strong>
+              <span>Tablas dinámicas, gráficos y segmentadores.</span>
+            </div>
+
+            <div class="method-item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <strong>Proyecto final</strong>
+              <span>Dashboard para seguimiento de KPIs hoteleros.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="presentaciones" class="slides-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Presentaciones completas de las clases</h2>
+          <p>
+            Abajo tenés las diapositivas integradas dentro de la landing, con el mismo estilo visual:
+            verde, tarjetas redondeadas, sombras suaves y navegación tipo PowerPoint.
+          </p>
+        </div>
+
+        <div class="deck-shell">
+          <div class="deck-header">
+            <div>
+              <span class="deck-label">Material de clase</span>
+              <h3 id="deckTitle">Clase 1 · Datos, personal y control de reservas</h3>
+            </div>
+
+            <div class="deck-tabs">
+              <button class="tab active" data-deck="clase1">
+                <i class="fa-solid fa-table-cells"></i> Clase 1
+              </button>
+              <button class="tab" data-deck="clase2">
+                <i class="fa-solid fa-chart-pie"></i> Clase 2
+              </button>
+            </div>
+          </div>
+
+          <div class="deck-layout">
+            <aside class="thumbs" id="thumbs"></aside>
+
+            <div class="presentation" id="presentation">
+              <div class="slide-progress">
+                <span id="progressBar"></span>
+              </div>
+
+              <article class="slide-card" id="slideCard"></article>
+
+              <div class="deck-controls">
+                <button id="prevBtn"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+                <span id="slideCounter">1 / 20</span>
+                <button id="fullscreenBtn"><i class="fa-solid fa-expand"></i> Pantalla completa</button>
+                <button id="nextBtn">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Excel Aplicado a la Gestión Hotelera · Capacitación intensiva</div>
+  </footer>
+
+  <script>
+    const DECKS = {
+      clase1: {
+        title: "Clase 1 · Datos, personal y control de reservas",
+        slides: [
+          ["Presentación", "Bienvenida a la Clase 1", "Excel para la operación diaria", "En esta jornada construiremos herramientas operativas para ordenar datos, controlar caja, gestionar turnos y administrar reservas.", "fa-hotel", ["Objetivos de la clase", "Problemas que resuelve Excel", "Archivo de trabajo", "Hojas prácticas"]],
+          ["Interfaz", "Reconocer el entorno de Excel", "Libro, hoja, tabla y celda", "Antes de crear herramientas, identificamos las partes principales del programa y su función dentro del trabajo diario.", "fa-table-cells", ["Cinta de opciones", "Barra de fórmulas", "Filas y columnas", "Celdas y hojas"]],
+          ["Tipos de datos", "Datos bien cargados", "La calidad del dato es la base", "Un dato mal cargado puede impedir cálculos, búsquedas o gráficos. Por eso distinguimos el tipo correcto para cada caso.", "fa-database", ["Texto: huésped o puesto", "Número: horas o noches", "Fecha: check-in y check-out", "Moneda: tarifas e ingresos"]],
+          ["Formatos", "Formato profesional de tablas", "Diseño + orden", "El formato permite leer la información más rápido y presentar planillas con criterio empresarial.", "fa-paintbrush", ["Encabezados claros", "Bordes simples", "Formato moneda", "Evitar filas vacías"]],
+          ["Actividad", "Tarifario por temporada", "Producto final: tarifario hotelero", "Primera actividad guiada: armar una tabla de tarifas para distintas temporadas y tipos de habitación.", "fa-tags", ["Temporada", "Tipo de habitación", "Tarifa", "Capacidad"]],
+          ["Fórmulas", "Fórmulas base para gestión", "Automatizar cálculos repetitivos", "Una fórmula permite calcular automáticamente resultados a partir de datos cargados.", "fa-square-root-variable", ["Usar signo igual", "Referenciar celdas", "Copiar fórmulas", "Verificar resultados"]],
+          ["Funciones", "SUMA, PROMEDIO, MAX y MIN", "Indicadores de caja", "Estas funciones permiten resumir información económica de manera rápida.", "fa-calculator", ["SUMA: total diario", "PROMEDIO: ticket promedio", "MAX: venta mayor", "MIN: venta menor"]],
+          ["Caja diaria", "Auditoría de caja diaria", "Control de ingresos", "Actividad práctica orientada al Front Desk: convertir una lista de ingresos en indicadores útiles.", "fa-cash-register", ["Ordenar operaciones", "Calcular total", "Obtener promedio", "Detectar máximos y mínimos"]],
+          ["Turnos", "Hoja de gestión de personal", "Control operativo de RRHH", "Construimos una hoja para controlar cumplimiento horario y detectar horas extras.", "fa-users-gear", ["Empleado", "Puesto", "Horas contratadas", "Horas trabajadas", "Estado"]],
+          ["Función SI", "Decisiones automáticas con SI", "Lógica condicional", "La función SI permite que Excel responda según una condición.", "fa-code-branch", ["Condición", "Resultado verdadero", "Resultado falso", "Aplicación a turnos"]],
+          ["Bonos", "Cálculo de horas extras", "Horas + tarifa = bono", "Agregamos una columna Bono para calcular pago adicional cuando corresponda.", "fa-money-bill-trend-up", ["Diferencia de horas", "Tarifa extra", "Formato moneda", "Revisión de casos límite"]],
+          ["Formato condicional", "Alertas visuales", "Detectar problemas rápido", "Aplicamos reglas visuales para resaltar automáticamente estados importantes.", "fa-triangle-exclamation", ["Verde: cumplido", "Rojo: horas extras", "Amarillo: revisar", "Lectura rápida"]],
+          ["Clientes", "Base de clientes", "Datos centralizados", "Separamos los datos de clientes para evitar repetir información y reducir errores.", "fa-address-book", ["ID Cliente", "Nombre", "Teléfono", "Email"]],
+          ["Reservas", "Libro de reservas", "Gestión de estadías", "Creamos una hoja de reservas con los datos necesarios para controlar entradas, salidas y tarifas.", "fa-calendar-days", ["Código de reserva", "ID Cliente", "Habitación", "Check-in", "Check-out"]],
+          ["BUSCARV", "Conectar tablas automáticamente", "Menos carga manual", "Usamos BUSCARV para traer información desde la base de clientes.", "fa-magnifying-glass", ["Buscar por ID", "Traer nombre", "Traer email", "Evitar errores"]],
+          ["Estadía", "Noches y total automático", "Facturación automática", "Integramos fechas y tarifas para calcular noches y total de estadía.", "fa-receipt", ["Noches = salida - entrada", "Total = noches × tarifa", "Validar fechas", "Validar moneda"]],
+          ["Integración", "Sistema básico de reservas", "Mini sistema hotelero", "Integramos base de clientes, reservas, búsqueda automática y cálculo de totales.", "fa-diagram-project", ["Base de clientes", "Libro de reservas", "BUSCARV", "Total automático"]],
+          ["Revisión", "Errores típicos", "Qué revisar antes de cerrar", "Antes de usar la planilla, verificamos errores frecuentes de carga y fórmula.", "fa-bug", ["Fechas como texto", "Monedas mal cargadas", "Referencias rotas", "Filas vacías"]],
+          ["Práctica", "Actividad integradora", "Archivo preparado para la Clase 2", "Cada participante deja lista su planilla operativa para convertirla en dashboard.", "fa-laptop-file", ["Tarifario", "Caja diaria", "Turnos", "Reservas"]],
+          ["Cierre", "Cierre de la Clase 1", "Base operativa lista", "Terminamos con una base sólida para analizar datos en la segunda jornada.", "fa-circle-check", ["Datos ordenados", "Fórmulas", "Gestión de personal", "Reservas automatizadas"]]
+        ]
+      },
+
+      clase2: {
+        title: "Clase 2 · Calidad, análisis de datos y dashboards",
+        slides: [
+          ["Presentación", "Bienvenida a la Clase 2", "De datos a decisiones", "En esta jornada transformaremos los datos construidos en la primera clase en información visual para tomar decisiones.", "fa-chart-line", ["Satisfacción del huésped", "Tablas dinámicas", "KPIs hoteleros", "Dashboard final"]],
+          ["Medición", "La importancia de medir", "Mejorar con datos", "La gestión hotelera mejora cuando las decisiones se apoyan en información concreta.", "fa-ruler-combined", ["Qué funciona mejor", "Qué sector tiene problemas", "Qué habitación genera más", "Qué mes rinde más"]],
+          ["Encuestas", "Encuestas de satisfacción", "La opinión del huésped se vuelve dato", "La experiencia del huésped se puede medir con una matriz simple de puntajes.", "fa-star-half-stroke", ["Fecha", "Habitación", "Limpieza", "Atención", "Desayuno"]],
+          ["Promedios", "Métricas por sector", "Score de calidad", "Los promedios permiten detectar qué área funciona mejor y cuál necesita atención.", "fa-ranking-star", ["Promedio de limpieza", "Promedio de atención", "Promedio de desayuno", "Promedio general"]],
+          ["Alertas", "Notas críticas con CONTAR.SI", "Actuar a tiempo", "No alcanza con mirar el promedio: también necesitamos contar experiencias negativas.", "fa-bell", ["Definir nota crítica", "Aplicar CONTAR.SI", "Comparar áreas", "Priorizar acciones"]],
+          ["Visualización", "Barras de datos", "Más visual, menos manual", "El formato condicional permite comparar resultados de forma visual.", "fa-bars-progress", ["Seleccionar puntajes", "Aplicar barras", "Detectar valores bajos", "Comparar sectores"]],
+          ["Tablas dinámicas", "Resumen de reservas", "De muchas filas a una vista ejecutiva", "Las tablas dinámicas permiten analizar muchos registros sin escribir fórmulas complejas.", "fa-table-list", ["Seleccionar datos", "Insertar tabla dinámica", "Elegir campos", "Actualizar resumen"]],
+          ["Ingresos", "Ingresos por tipo de habitación", "Facturación por categoría", "Primera tabla dinámica: descubrir qué tipo de habitación genera más facturación.", "fa-sack-dollar", ["Filas: habitación", "Valores: total estadía", "Comparar categorías", "Interpretar resultados"]],
+          ["Reservas", "Reservas por mes", "Tendencias temporales", "Analizamos el comportamiento mensual de las reservas.", "fa-calendar-check", ["Mes", "Cantidad de reservas", "Ingresos", "Temporadas"]],
+          ["KPIs", "Indicadores clave hoteleros", "Lectura ejecutiva", "Los KPIs permiten resumir mucha información en pocos números.", "fa-gauge-high", ["Ocupación", "Ingresos", "Ticket promedio", "Score satisfacción"]],
+          ["Gráficos", "Elegir el gráfico correcto", "Visualización clara", "Cada tipo de gráfico comunica una idea distinta.", "fa-chart-column", ["Barras: comparación", "Líneas: evolución", "Circular: proporciones", "Columnas: ranking"]],
+          ["Segmentadores", "Filtros visuales", "Dashboard interactivo", "Los segmentadores permiten filtrar información de manera simple.", "fa-filter", ["Mes", "Tipo de habitación", "Temporada", "Cliente"]],
+          ["Dashboard", "Construcción del tablero final", "Toda la gestión en una pantalla", "Centralizamos indicadores, gráficos y filtros en una vista profesional.", "fa-display", ["KPI ocupación", "KPI ingresos", "Score calidad", "Reservas por mes"]],
+          ["Diseño", "Diseño profesional", "Claridad antes que complejidad", "Un dashboard debe ser claro, legible y fácil de interpretar.", "fa-pen-ruler", ["Colores coherentes", "Pocos gráficos", "Buen espaciado", "Títulos claros"]],
+          ["Actividad", "Proyecto integrador", "Dashboard hotelero", "Cada participante construye un tablero final aplicando todos los recursos.", "fa-laptop-file", ["KPIs", "Tabla dinámica", "Segmentadores", "Gráficos"]],
+          ["Lectura", "Interpretación de datos", "Datos convertidos en decisiones", "Analizamos resultados y pensamos acciones concretas de mejora.", "fa-comments-dollar", ["Qué habitación rinde más", "Qué sector tiene peor score", "Qué mes tiene más reservas", "Cómo mejorar ocupación"]],
+          ["Errores", "Errores típicos al crear dashboards", "Qué evitar", "Revisamos problemas frecuentes para mejorar la calidad del tablero.", "fa-bug", ["Demasiados colores", "Gráficos innecesarios", "Datos sin actualizar", "KPIs poco claros"]],
+          ["Presentación", "Puesta en común", "Compartir resultados", "Los participantes presentan su dashboard y explican qué decisiones tomarían.", "fa-person-chalkboard", ["Mostrar tablero", "Explicar KPIs", "Detectar hallazgos", "Proponer mejoras"]],
+          ["Resumen", "Lo aprendido en el curso", "De la carga al análisis", "Repasamos el recorrido completo: datos, fórmulas, tablas dinámicas y dashboard.", "fa-graduation-cap", ["Datos ordenados", "Automatización", "Análisis visual", "Toma de decisiones"]],
+          ["Despedida", "¡Gracias por participar!", "Excel como herramienta de gestión", "Excel no solamente sirve para cargar datos: también permite analizar, visualizar y mejorar procesos dentro del hotel.", "fa-hands-clapping", ["Practicar diariamente", "Automatizar tareas", "Crear nuevas planillas", "Continuar aprendiendo"]]
+        ]
+      }
+    };
+
+    const thumbs = document.getElementById("thumbs");
+    const slideCard = document.getElementById("slideCard");
+    const slideCounter = document.getElementById("slideCounter");
+    const progressBar = document.getElementById("progressBar");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const deckTitle = document.getElementById("deckTitle");
+    const presentation = document.getElementById("presentation");
+    const tabs = document.querySelectorAll(".tab");
+
+    let currentDeck = "clase1";
+    let currentSlide = 0;
+
+    function renderThumbs() {
+      thumbs.innerHTML = "";
+
+      DECKS[currentDeck].slides.forEach((slide, index) => {
+        const btn = document.createElement("button");
+        btn.className = `thumb ${index === currentSlide ? "active" : ""}`;
+        btn.innerHTML = `
+          <strong>${index + 1}. ${slide[0]}</strong>
+          <span>${slide[1]}</span>
+        `;
+        btn.addEventListener("click", () => {
+          currentSlide = index;
+          render();
+        });
+        thumbs.appendChild(btn);
+      });
+    }
+
+    function renderSlide() {
+      const slide = DECKS[currentDeck].slides[currentSlide];
+      const [kicker, title, subtitle, text, icon, points] = slide;
+
+      slideCard.innerHTML = `
+        <div>
+          <span class="slide-kicker">
+            <i class="fa-solid fa-display"></i>
+            Diapositiva ${currentSlide + 1} · ${kicker}
+          </span>
+
+          <h4>${title}</h4>
+
+          <div class="slide-subtitle">${subtitle}</div>
+
+          <p>${text}</p>
+
+          <ul>
+            ${points.map(point => `<li>${point}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="slide-visual">
+          <i class="fa-solid ${icon}"></i>
+          <strong>${subtitle}</strong>
+          <div class="visual-list">
+            ${points.slice(0, 4).map(point => `<span>${point}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      const total = DECKS[currentDeck].slides.length;
+      slideCounter.textContent = `${currentSlide + 1} / ${total}`;
+      progressBar.style.width = `${((currentSlide + 1) / total) * 100}%`;
+    }
+
+    function render() {
+      deckTitle.textContent = DECKS[currentDeck].title;
+      renderSlide();
+      renderThumbs();
+      renderProgress();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      const total = DECKS[currentDeck].slides.length;
+      currentSlide = (currentSlide - 1 + total) % total;
+      render();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const total = DECKS[currentDeck].slides.length;
+      currentSlide = (currentSlide + 1) % total;
+      render();
+    });
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentDeck = tab.dataset.deck;
+        currentSlide = 0;
+        render();
+      });
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        presentation.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") nextBtn.click();
+      if (event.key === "ArrowLeft") prevBtn.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>
